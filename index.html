@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA DE ESCALA - SESAP RN</title>
+    <style>
+        :root {
+            --dark-blue: #2c3e50;
+            --light-blue: #ebf2fa;
+            --border-color: #95a5a6;
+            --text-color: #333;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100vh; width: 100vw;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-blue);
+            overflow: hidden;
+        }
+
+        /* CONTAINER PRINCIPAL EM DUAS COLUNAS */
+        .container {
+            display: grid;
+            grid-template-columns: 65% 35%;
+            height: 100vh;
+        }
+
+        /* COLUNA ESQUERDA: ESCALA */
+        .escala-section {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-escala {
+            background-color: #4a4a9e;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.8vw;
+            font-weight: bold;
+            border-radius: 5px 5px 0 0;
+            text-transform: uppercase;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            border-bottom: 2px solid var(--border-color);
+            padding: 10px;
+            font-size: 1.2vw;
+            color: #555;
+            text-align: left;
+        }
+
+        .cargo-row {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cargo-nome {
+            padding: 15px 10px;
+            font-weight: bold;
+            font-size: 1.1vw;
+            color: #444;
+            width: 30%;
+        }
+
+        .profissional-lista {
+            padding: 0;
+        }
+
+        .item-plantonista {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            font-size: 1.3vw;
+            font-weight: 500;
+        }
+
+        .item-plantonista.ativo {
+            background-color: #f0f7ff;
+            color: #004a8d;
+        }
+
+        /* COLUNA DIREITA: INFOS E LOGOS */
+        .info-section {
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 20px;
+            text-align: center;
+            border-left: 2px solid #ddd;
+        }
+
+        .data-hora-topo {
+            align-self: flex-end;
+            font-size: 1vw;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .main-logo { width: 60%; margin-bottom: 20px; }
+        
+        .hospital-name {
+            color: #004a8d;
+            font-size: 1.8vw;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .sub-info {
+            font-size: 1vw;
+            color: #555;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+
+        .contatos {
+            margin: 20px 0;
+            font-size: 1.1vw;
+            color: #444;
+            text-align: left;
+        }
+
+        .contato-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .footer-logos img { height: 50px; }
+
+        /* RODAPÉ AZUL (TICKER) */
+        .barra-mensagens {
+            position: fixed;
+            bottom: 0;
+            width: 65%;
+            background: #303080;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.2vw;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="escala-section">
+        <div class="header-escala">EQUIPE DO PLANTÃO</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Cargo</th>
+                    <th style="width: 45%;">Plantonista</th>
+                    <th style="width: 25%; text-align: center;">Escala de plantão</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-corpo">
+                </tbody>
+        </table>
+        <div class="barra-mensagens" id="ticker-msg">BOAS FESTAS!</div>
+    </div>
+
+    <div class="info-section">
+        <div class="data-hora-topo" id="data-hora-atual">15/12/2025 12:16:16</div>
+        
+        <img src="https://cdn-icons-png.flaticon.com/512/3209/3209121.png" class="main-logo" alt="Logo">
+        
+        <div>
+            <h2 class="hospital-name">HOSPITAL REGIONAL<br>Monsenhor Antonio Barros</h2>
+            <p class="sub-info">
+                Secretaria de Saúde Pública do Estado<br>
+                Governo do Estado do Rio Grande do Norte
+            </p>
+        </div>
+
+        <div class="contatos">
+            <div class="contato-item">📞 (84) 99987-9078</div>
+            <div class="contato-item">📧 ouvidoria.mab@gmail.com</div>
+        </div>
+
+        <div class="footer-logos">
+            <img src="https://cdn.glitch.global/60d738f7-7b9c-4f10-9b46-60868f188383/sesap.png?v=1734460963388" alt="RN">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Logo_do_SUS.png" alt="SUS">
+        </div>
+    </div>
+</div>
+
+<script>
+    const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSg26B11MR9K9OnzmZOYVZS0fMlDx7Qz0LFJvy3xlbQ-uXW7zKZarB4OAVlDIxwDopBdzwsvFCRMkLQ/pub?output=csv";
+
+    function atualizarDataHora() {
+        const agora = new Date();
+        document.getElementById('data-hora-atual').innerText = agora.toLocaleString('pt-BR');
+    }
+
+    function checarAtivo(ini, fim) {
+        if(!ini || !fim) return false;
+        const n = new Date();
+        const agora = n.getHours() * 60 + n.getMinutes();
+        const [hI, mI] = ini.split(':').map(Number);
+        const [hF, mF] = fim.split(':').map(Number);
+        let mI_tot = hI * 60 + mI, mF_tot = hF * 60 + mF;
+        if (mF_tot < mI_tot) return (agora >= mI_tot || agora < mF_tot);
+        return (agora >= mI_tot && agora < mF_tot);
+    }
+
+    async function carregarDados() {
+        try {
+            const res = await fetch(URL_CSV + "&nocache=" + Date.now());
+            const texto = await res.text();
+            const linhas = texto.split(/\r?\n/).slice(1).map(l => l.split(','));
+            
+            const corpoTabela = document.getElementById('tabela-corpo');
+            const categorias = {};
+
+            linhas.forEach(col => {
+                const dados = col.map(
